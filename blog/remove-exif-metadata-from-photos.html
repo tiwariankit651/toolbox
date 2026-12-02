@@ -110,6 +110,33 @@
       <p>A browser-based tool reads and rewrites the file on your own device, so nothing is transmitted. That is the only approach where the privacy claim is structurally true rather than a promise.</p>
 
       <p>Our <a href="/tools/exif-remover" style="color:var(--accent-text)">EXIF Remover</a> shows you what metadata the file contains before removing it — so you can see whether GPS data was actually present — and strips it in your browser with nothing uploaded. It works offline after the first visit. If you also need the image smaller or a different size, the <a href="/tools/image-compressor" style="color:var(--accent-text)">Image Compressor</a> and <a href="/tools/image-resizer" style="color:var(--accent-text)">Image Resizer</a> work the same way.</p>
+
+      <h2>The three removal modes, and when to use each</h2>
+
+      <p>The abstract choice between re-encoding and rewriting the metadata block maps directly onto the tool's three radio buttons, and picking the right one matters for quality.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem">
+        <tr style="background:var(--card)"><th style="padding:.5rem;text-align:left">Mode</th><th style="padding:.5rem;text-align:left">What it does</th><th style="padding:.5rem;text-align:left">Use when</th></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.5rem">Strip everything</td><td style="padding:.5rem">Removes all fields; for a JPEG with no rotation tag it rewrites bytes losslessly, otherwise it re-encodes once</td><td style="padding:.5rem">The usual choice before posting anywhere public</td></tr>
+        <tr style="border-bottom:1px solid var(--border)"><td style="padding:.5rem">Strip all, keep orientation</td><td style="padding:.5rem">Rewrites the JPEG bytes directly, no recompression, but keeps the Orientation tag so the photo is not left sideways</td><td style="padding:.5rem">An archival JPEG where you cannot afford any quality loss</td></tr>
+        <tr><td style="padding:.5rem">Strip GPS only</td><td style="padding:.5rem">Erases just the location — it overwrites the latitude and longitude bytes with zeros, not merely the pointer — and keeps camera, date and exposure</td><td style="padding:.5rem">Photography you want credited with its settings, minus your location</td></tr>
+      </table>
+
+      <p>Two details worth knowing. The byte-level modes (keep-orientation and GPS-only) apply to JPEG; PNG and WebP go through a re-encode instead. And the GPS-only mode genuinely erases the coordinate values rather than hiding the pointer to them, so they cannot be read back with a hex editor — a trap that catches tools which only unlink the GPS block.</p>
+
+      <h2>Step by step with this tool</h2>
+
+      <ol style="margin-left:1.5rem;line-height:2.2">
+        <li>Drop one or more images onto the drop zone — JPEG gives the fullest metadata reading, and multiple files are processed together.</li>
+        <li>Read the <strong>Metadata Read (before removal)</strong> panel. It lists camera make and model, lens, date taken, ISO, aperture, shutter, orientation, software, and — if present — GPS coordinates.</li>
+        <li>If the photo is geotagged, an orange privacy warning appears with a <strong>View location on map</strong> link that opens the exact spot on OpenStreetMap. Seeing your own front door on a map is the moment this stops being abstract.</li>
+        <li>Choose a <strong>Removal Mode</strong>. For "Strip everything" with PNG output you can set the re-encode quality.</li>
+        <li>Click <strong>Download Clean</strong> on each image, or <strong>Download All as ZIP</strong> for a batch. The <strong>Copy metadata report</strong> button saves a text record of what was found, useful if you want proof of what a file contained before you cleaned it.</li>
+      </ol>
+
+      <h2>A worked check: is your camera roll geotagged?</h2>
+
+      <p>Take any recent photo you shot outdoors and drop it in. If the panel shows a line like <strong>GPS: 28.613939, 77.209021</strong>, location tagging is on, and every photo you have taken carries a line like it. That pair of numbers is a precise point — those particular coordinates land on India Gate in New Delhi, accurate to a few metres. Open your phone's camera settings and turn location off for new photos, and strip the back catalogue before sharing any of it.</p>
       <div style="margin:2rem 0;padding:1.5rem;background:var(--card);border-radius:12px;text-align:center">
         <p style="font-size:1.1rem;margin-bottom:1rem"><strong>Protect your privacy now!</strong></p>
         <a href="/tools/exif-remover" class="btn" style="display:inline-block;text-decoration:none">🔒 Open EXIF Remover</a>

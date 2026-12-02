@@ -93,6 +93,69 @@
       <p>A browser-based filter reads the file locally and never transmits it. That is also why it works without a connection.</p>
 
       <p>Our <a href="/tools/pencil-sketch" style="color:var(--accent-text)">Pencil Sketch</a> tool applies the greyscale, blur and colour-dodge pipeline described above entirely in your browser — nothing is uploaded, and it works offline after the first visit. If you want to remove location data before sharing a photograph anywhere, the <a href="/tools/exif-remover" style="color:var(--accent-text)">EXIF Remover</a> strips it locally too, and the <a href="/tools/image-resizer" style="color:var(--accent-text)">Image Resizer</a> handles the crop-in step that improves the result.</p>
+      <h2>Turning a portrait into a sketch, step by step</h2>
+
+      <p>The buttons and sliders below match the ones on the tool, so you can follow along with your own photograph.</p>
+
+      <ol style="line-height:2.2;margin-left:1.5rem">
+        <li>Click the drop zone that reads <em>Drop image(s) here</em> and pick a clear head-and-shoulders photo.</li>
+        <li>Leave the <strong>Effect</strong> menu on <em>Pencil Sketch</em> for a first look, or pick the <em>Portrait Sketch</em> preset to load sensible starting values.</li>
+        <li>Nudge <strong>Blur radius</strong> up to about 5 or 6 so skin texture fades but the eyes stay sharp.</li>
+        <li>Raise <strong>Contrast</strong> by roughly 15 to 20 — this feeds the edge detector the brightness jumps it needs.</li>
+        <li>Drag the divider between the left original and the right effect to judge the two halves against each other.</li>
+        <li>Set <strong>Output format</strong> to PNG for a clean line result, then save.</li>
+      </ol>
+
+      <p>If the face comes out too pale, lower the blur a step rather than adding more contrast, because extra contrast tends to drag in background edges you did not want.</p>
+
+      <h2>What each slider actually changes</h2>
+
+      <p>The tool exposes more than one control, and they do not do the same job. This is the quick map.</p>
+
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">Control</th>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">Low value</th>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">High value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Blur radius (0–12)</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Many thin lines, technical-drawing feel</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Only the strongest outlines, charcoal feel</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Line strength / edge threshold (1–100)</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Faint, sparse marks</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Darker, denser line work</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Contrast (−50 to +50)</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Soft, washed-out result</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Crisper edges, risk of pulling in noise</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Paper grain (0–100)</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Flat digital white</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Textured, hand-drawn-on-paper look</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>Beyond Pencil Sketch, the <strong>Effect</strong> menu offers Coloured Pencil, Charcoal, Pen &amp; Ink, Cross-Hatch, Stipple, Watercolour, Oil Painting, Cartoon and Blueprint, so the same edge data can be rendered several different ways without re-uploading.</p>
+
+      <h2>Common mistakes and quick fixes</h2>
+
+      <ul style="line-height:2.2;margin-left:1.5rem">
+        <li><strong>Result is a faint ghost on white.</strong> The photo was flat-lit. Raise Contrast, or pick a photo with side light before converting.</li>
+        <li><strong>Background looks scribbled over.</strong> Busy foliage or clutter added edges. Crop tighter around the face first, then convert.</li>
+        <li><strong>Blocky speckles across the image.</strong> You started from a heavily compressed JPEG and the effect drew its artefacts. Use a larger original.</li>
+        <li><strong>Lines too heavy and black.</strong> Blur radius or line strength is too high. Pull both down a couple of steps.</li>
+        <li><strong>Edges on a transparent sticker look rough.</strong> Set <strong>Background</strong> to Transparent only after the lines are clean; a noisy sketch looks worse without a backing.</li>
+      </ul>
+
       <div style="margin:2rem 0;padding:1.5rem;background:var(--card);border-radius:12px;text-align:center">
         <p style="font-size:1.1rem;margin-bottom:1rem"><strong>Create your sketch now!</strong></p>
         <a href="/tools/pencil-sketch" class="btn" style="display:inline-block;text-decoration:none">✏️ Open Pencil Sketch</a>

@@ -80,6 +80,62 @@
       <p>It is a game, and games are fine. The only thing worth saying is the obvious one: a percentage derived from the letters in two names carries no information about two people. If a low number would genuinely bother you, the honest answer is that the arithmetic does not know either of you.</p>
 
       <p>Our <a href="/tools/love-calculator" style="color:var(--accent-text)">Love Calculator</a> runs entirely in your browser — the names are never sent anywhere — and shows which method produced the number, so it is clear it is arithmetic rather than a measurement. If you want the underlying idea without the framing, the <a href="/tools/coin-flip" style="color:var(--accent-text)">Coin Flip</a> is genuinely random, and the <a href="/tools/name-picker" style="color:var(--accent-text)">Name Picker</a> handles fair selection from a list.</p>
+      <h2>A worked example you can check by hand</h2>
+
+      <p>Take the simple version mentioned above — sum the character codes, then take the remainder after dividing by 101. Using lowercase ASCII, the word "amy" is 97 + 109 + 121 = 327, and "sam" is 115 + 97 + 109 = 321. Together that is 648. Divide 648 by 101 and the remainder is 42, so this toy method would report 42 for that pair.</p>
+
+      <p>Our tool does not use that exact formula — it runs a rolling hash, <em>h = (h × 31) + code</em> across the letters, then maps the Love&nbsp;% mode into the 50–100 range so nobody ever sees a demoralising single digit. The important thing is shared by both: there is no randomness. Feed the same letters in and the same number falls out, every time.</p>
+
+      <p>One detail worth knowing: the tool sorts the two names before hashing, so "Sam + Amy" and "Amy + Sam" give an identical score. Many older calculators skip that step and quietly hand back two different numbers depending on who you type first — a quick tell that the result is arithmetic on letters, not a reading of two people.</p>
+
+      <h2>Trying each mode</h2>
+
+      <p>The buttons above the name boxes switch what the tool computes. The names themselves never leave your device.</p>
+
+      <ol style="line-height:2.2;margin-left:1.5rem">
+        <li>Type a name into <em>Your name…</em> and another into <em>Their name…</em>.</li>
+        <li>Pick a mode: <strong>💘 Love %</strong>, <strong>🔥 FLAMES</strong>, <strong>🔤 Shared Letters</strong>, or <strong>🤝 Friendship</strong>.</li>
+        <li>Press <strong>💘 Calculate</strong> and read the number or FLAMES word.</li>
+        <li>Optionally use the zodiac boxes and <strong>♈ Check Zodiac Match</strong> for a separate, fixed compatibility table.</li>
+        <li>Share with the WhatsApp or Instagram Story card buttons if you want to pass the joke along.</li>
+      </ol>
+
+      <h2>What the four modes actually do</h2>
+
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">Mode</th>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">Output</th>
+            <th style="text-align:left;padding:.5rem;border-bottom:2px solid var(--accent-text)">How it is built</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Love %</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">A figure from 50 to 100</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Hash of the sorted names mapped into that band</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">FLAMES</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">One of Friends, Lovers, Affection, Marriage, Enemies, Siblings</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">The playground counting-out game on leftover letters</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Shared Letters</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">A breakdown of letters in common</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Direct comparison of the two spellings</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Friendship</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">A meter from 40 to 100</td>
+            <td style="padding:.5rem;border-bottom:1px solid rgba(255,255,255,.1)">Same hashing idea, different range and wording</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>To be completely plain about it: this is a game for fun, with no scientific basis whatsoever. None of the four modes measures anything real about two people, and the FLAMES "Enemies" outcome is a playground joke, not a verdict.</p>
+
       <div style="margin:2rem 0;padding:1.5rem;background:var(--card);border-radius:12px;text-align:center">
         <p style="font-size:1.1rem;margin-bottom:1rem"><strong>Check your love percentage!</strong></p>
         <a href="/tools/love-calculator" class="btn" style="display:inline-block;text-decoration:none">💕 Open Love Calculator</a>
