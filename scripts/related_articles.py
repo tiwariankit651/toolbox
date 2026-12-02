@@ -16,7 +16,7 @@ START, END = '<!-- related-articles:start -->', '<!-- related-articles:end -->'
 CLUSTERS = {
     'govt-form-photos': ['add-date-on-photo-government-forms', 'compress-photo-under-20kb-50kb-100kb',
         'government-job-photo-requirements-all-exams', 'ibps-po-photo-signature-size-2026',
-        'image-resize-for-online-forms-complete-guide', 'passport-size-photo-kaise-banaye-mobile-se',
+        'passport-size-photo-kaise-banaye-mobile-se',
         'photo-background-white-kaise-kare-free', 'resize-photo-for-government-forms',
         'ssc-photo-size-signature-upload-guide', 'upsc-form-photo-signature-requirements',
         'how-to-fill-ssc-form-online-step-by-step'],
@@ -37,7 +37,7 @@ CLUSTERS = {
         'record-screen-with-camera-pip', 'how-to-trim-audio-online-free', 'youtube-timestamp-links-guide',
         'download-instagram-reels-guide', 'text-to-speech-kaise-use-kare-free'],
     'social': ['fancy-fonts-for-instagram-bio', 'instagram-caption-formatting-tips', 'send-whatsapp-without-saving-number',
-        'best-free-url-shorteners-2026', 'how-to-create-qr-code-for-business-free', 'qr-code-kaise-banaye-free-with-logo'],
+        'best-free-url-shorteners-2026', 'how-to-create-qr-code-for-business-free'],
     'writing': ['check-grammar-online-free', 'check-plagiarism-free-online', 'make-ai-text-sound-human',
         'paraphrasing-tool-for-students-free', 'how-to-summarize-articles-quickly', 'essay-outline-generator-upsc',
         'free-citation-generator-apa-mla-guide', 'how-to-compare-text-files-online', 'lorem-ipsum-kya-hai-dummy-text-guide',
@@ -58,13 +58,13 @@ CLUSTERS = {
     'quant': ['daily/profit-loss-shortcuts-banking-ssc', 'percentage-calculation-tricks-shortcut',
         'byaj-sainkda-interest-calculation-guide', 'binary-hex-decimal-conversion-explained',
         'unit-converter-guide-all-conversions', 'bigha-katha-gaj-land-units-guide'],
-    'study-time': ['ambient-noise-for-study-focus', 'best-pomodoro-technique-for-upsc', 'pomodoro-technique-study-schedule-for-exams',
-        'create-weekly-timetable-students', 'how-to-create-study-timetable-that-works', 'countdown-timer-for-exams-events',
+    'study-time': ['ambient-noise-for-study-focus', 'best-pomodoro-technique-for-upsc',
+        'create-weekly-timetable-students', 'how-to-create-study-timetable-that-works',
         'how-to-use-countdown-timer-for-productivity', 'how-to-build-good-habits', 'how-to-track-daily-habits-build-streaks'],
     'productivity': ['free-online-kanban-todo-list', 'how-to-use-kanban-board-for-students', 'kanban-board-kya-hai-project-management',
         'free-online-whiteboard-for-teaching', 'random-name-picker-team-generator', 'timezone-meeting-planning-guide',
         'document-expiry-tracking-guide'],
-    'student-roundups': ['best-free-online-tools-for-students-2026', 'free-online-tools-every-student-needs-2026',
+    'student-roundups': ['best-free-online-tools-for-students-2026',
         'best-free-tools-for-developers-2026', 'complete-guide-online-privacy-tools-2026'],
     'developer': ['html-live-editor-free-online', 'json-format-kaise-kare-developers-guide', 'json-to-csv-conversion-guide',
         'excel-to-csv-conversion-guide', 'regex-tester-guide', 'check-ip-address-online-free', 'strong-password-kaise-banaye-tips'],
@@ -126,4 +126,5 @@ def main():
     print(f'{len(files)} posts updated; posts with no related link pointing at them: {len(zero)} {zero}')
 
 
-main()
+if __name__ == '__main__':
+    main()
