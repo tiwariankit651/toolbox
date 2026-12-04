@@ -1,0 +1,14 @@
+<h2>Kruti Dev and Unicode: why old Hindi text breaks, and how conversion fixes it</h2>
+<p>Many offices, coaching institutes and typing centres in India still use Kruti Dev 010, a Hindi font from before Unicode was common. It is popular because the Remington Hindi keyboard layout used in SSC, court and state typing exams maps naturally onto it. The problem appears when that text leaves the computer it was typed on: in an email, a website, a Google Doc or WhatsApp, it turns into strings like "esjk uke jke gSA". This guide explains why, and what the converter changes.</p>
+
+<h3>A font that pretends</h3>
+<p>Kruti Dev does not contain Hindi characters at all. It is an ordinary English font whose letter shapes have been redrawn: the code for "j" displays as र, "k" as the ा matra, and so on. The document really stores English letters, and only looks like Hindi while Kruti Dev is the selected font. Unicode Hindi is different — it stores actual Devanagari characters with their own codes, which every modern phone, browser and search engine understands. That is why Unicode text survives copy and paste, can be searched on Google and read aloud by a screen reader, and Kruti Dev text cannot.</p>
+
+<h3>The tricky parts of the mapping</h3>
+<p>Converting is more than swapping one letter for another, because the two systems order some things differently. In Kruti Dev the short i matra (ि) is typed before the consonant, because that is where it appears on screen; in Unicode it is stored after. The reph — the small र् that sits on top of a letter in words like कर्म — is typed after the letter it sits on but stored before it. Conjuncts such as क्ष, त्र, ज्ञ and श्र each have their own key, and half letters are separate shapes. The converter reorders these correctly in both directions, handles nukta forms like फ़, and keeps English words such as PDF or Word as English unless you ask otherwise.</p>
+
+<h3>The percent sign problem</h3>
+<p>One key causes real ambiguity: % is the visarga (ः) in Kruti Dev, but typists also use it as a colon, especially after "विषय" in letters and notices. Left on auto, the converter decides from what follows; if your document always means one or the other, set it explicitly for a cleaner result.</p>
+
+<h3>Going the other way</h3>
+<p>Unicode to Kruti Dev is useful when you need a passage for typing practice, or must add text to an old Kruti Dev document. The output will look like English letters until you paste it somewhere with the Kruti Dev 010 font installed and selected. Characters that have no Kruti Dev key are left as they are and listed in the report, so nothing disappears silently. The conversion runs entirely in your browser, so draft letters and question papers never leave your device.</p>

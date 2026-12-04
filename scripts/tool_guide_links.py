@@ -64,6 +64,13 @@ MANUAL = {
     'word-counter': ['essay-outline-generator-upsc', 'how-to-summarize-articles-quickly', 'check-grammar-online-free'],
     'ip-lookup': ['check-ip-address-online-free', 'complete-guide-online-privacy-tools-2026', 'strong-password-kaise-banaye-tips'],
 }
+MANUAL['password-generator'] = ['strong-password-kaise-banaye-tips', 'complete-guide-online-privacy-tools-2026', 'html-live-editor-free-online']
+MANUAL['passport-photo-sheet'] = ['passport-size-photo-kaise-banaye-mobile-se', 'government-job-photo-requirements-all-exams', 'photo-background-white-kaise-kare-free']
+MANUAL['id-card-print'] = ['how-to-fill-ssc-form-online-step-by-step', 'complete-guide-online-privacy-tools-2026', 'how-to-make-pdf-from-phone-photos']
+MANUAL['kruti-dev-to-unicode'] = ['typing-test-hindi-english-ssc', 'how-to-prepare-for-typing-test-30-days', 'how-to-type-faster-for-government-exams']
+MANUAL['sign-pdf'] = ['create-digital-signature-for-documents', 'digital-signature-vs-electronic-signature-india', 'online-signature-kaise-banaye-free']
+MANUAL['protect-pdf'] = ['strong-password-kaise-banaye-tips', 'complete-guide-online-privacy-tools-2026', 'best-free-pdf-tools-online-2026']
+MANUAL['unlock-pdf'] = ['best-free-pdf-tools-online-2026', 'how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-government-portals']
 MANUAL['svg-to-png'] = ['color-palette-generator-for-web-design', 'complete-guide-image-editing-tools-free', 'css-gradient-design-tips-for-beginners']
 
 BLOCK = re.compile(r'<div class="tool-section" style="margin-top:1\.5rem"><h2>📚 Related Guides (?:&amp;|&) Articles</h2>.*?</ul></div>', re.S)
