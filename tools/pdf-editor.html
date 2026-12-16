@@ -49,7 +49,7 @@
     #extractPanel{display:none;margin-top:1rem}
     #extractPanel textarea{min-height:200px;width:100%;background:var(--card);color:var(--text);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:.8rem;font-size:.85rem}
   </style>
-<script type="application/ld+json" data-tool-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What editing tools does it offer?", "acceptedAnswer": {"@type": "Answer", "text": "Text (four fonts — Arial, Times New Roman, Courier, Georgia — with custom size 8–72 and colour), freehand Draw, yellow Highlight, White-out (white or black fill), Rectangle, Arrow, draggable Sticky Notes, and Image insert. Style presets quickly set these up: Review (red thin), Signature (black thin), Teaching (blue thick), Redaction (black-out) and Highlighter."}}, {"@type": "Question", "name": "How are my edits saved into the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "On Save, each page's rendered image, your annotation overlay and any sticky notes are composited onto a single canvas and embedded as a JPEG, then rebuilt into the PDF. This means the output pages become images — the original selectable text is replaced by a flattened picture of the page. It handles multi-page PDFs with page navigation and zoom (1x–4x)."}}, {"@type": "Question", "name": "Can I pull the text out of a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The \"Extract All Text\" button reads the text layer from every page using pdf.js and shows it in a panel labelled per page, which you can copy or download as a .txt file. This is separate from editing — it reads the existing text content rather than OCR, so it works on PDFs that already contain real text, not scanned images."}}, {"@type": "Question", "name": "What happens with a password-protected or damaged PDF?", "acceptedAnswer": {"@type": "Answer", "text": "If the file is password-protected, it tells you to remove the password first; if it's corrupt or renamed from another format, it reports the file isn't a readable PDF rather than silently failing. For saving, it ignores encryption flags where possible. You can also Export ZIP to get each annotated page as a PNG plus the edited PDF. Everything runs locally in your browser."}}]}</script>
+<script type="application/ld+json" data-tool-faq>{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What editing tools does it offer?", "acceptedAnswer": {"@type": "Answer", "text": "Text (four fonts — Arial, Times New Roman, Courier, Georgia — with custom size 8–72 and colour), freehand Draw, yellow Highlight, White-out (white or black fill), Rectangle, Arrow, draggable Sticky Notes, and Image insert. Style presets quickly set these up: Review (red thin), Signature (black thin), Teaching (blue thick), Redaction (black-out) and Highlighter."}}, {"@type": "Question", "name": "How are my edits saved into the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "On Save, the tool builds a new PDF. Pages you did not touch are copied from the original, so their text, links and quality stay exactly as they were. Each page you edited (an annotation or a sticky note) is flattened: its rendered image, your annotation overlay and any sticky notes are composited onto one canvas and saved as a single JPEG picture at the page's displayed size. The original page is not kept underneath, so text covered by White-out or black-out is really gone from the file, and the text of a flattened page can no longer be selected. Rotated and cropped pages come out upright and in the right place. After saving, a message tells you how many pages were flattened. Multi-page PDFs have page navigation and zoom (1x-4x)."}}, {"@type": "Question", "name": "Can I pull the text out of a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The \"Extract All Text\" button reads the text layer from every page using pdf.js and shows it in a panel labelled per page, which you can copy or download as a .txt file. This is separate from editing — it reads the existing text content rather than OCR, so it works on PDFs that already contain real text, not scanned images."}}, {"@type": "Question", "name": "What happens with a password-protected or damaged PDF?", "acceptedAnswer": {"@type": "Answer", "text": "If the file needs a password to open, it tells you to remove the password first (the Unlock PDF tool does that); if it's corrupt or renamed from another format, it reports the file isn't a readable PDF rather than silently failing. PDFs that open without a password but restrict printing or copying are fine: the original is opened with an empty password, and the saved file has no restrictions. If the original cannot be copied for any reason, every page is saved as an image instead, and the message after saving says so. Save and Export ZIP stay disabled until every page has loaded, so a large file cannot be saved half-ready. You can also Export ZIP to get each annotated page as a PNG plus the edited PDF. Everything runs locally in your browser."}}]}</script>
 </head>
 <body>
   <nav><a href="/" class="logo">🧰 FreeToolHubs</a><div style="display:flex;gap:1rem;align-items:center;font-size:.85rem"><a href="/" style="color:var(--text2);text-decoration:none">Home</a><a href="/student-toolkit" style="color:var(--text2);text-decoration:none">Student Tools</a><a href="/exam-hub" style="color:var(--text2);text-decoration:none">Exam Hub</a><a href="/blog/" style="color:var(--text2);text-decoration:none">Blog</a></div><button id="themeToggle" onclick="toggleTheme()">🌙</button></nav>
@@ -89,8 +89,8 @@
         <button onclick="zoomIn()">🔍+</button>
         <button onclick="zoomOut()">🔍-</button>
         <button class="btn" onclick="extractAllText()">📄 Extract All Text</button>
-        <button class="btn" onclick="savePDF()">💾 Save PDF</button>
-        <button class="btn" onclick="exportZip()">🗜️ Export ZIP (PDF + PNGs)</button>
+        <button class="btn" id="saveBtn" onclick="savePDF()">💾 Save PDF</button>
+        <button class="btn" id="zipBtn" onclick="exportZip()">🗜️ Export ZIP (PDF + PNGs)</button>
       </div>
       <div id="extractPanel">
         <p class="info">📄 Extracted text from all pages:</p>
@@ -113,9 +113,9 @@
 <!-- tool-faq:start -->
 <h2>Frequently Asked Questions</h2>
 <details><summary>What editing tools does it offer?</summary><p>Text (four fonts — Arial, Times New Roman, Courier, Georgia — with custom size 8–72 and colour), freehand Draw, yellow Highlight, White-out (white or black fill), Rectangle, Arrow, draggable Sticky Notes, and Image insert. Style presets quickly set these up: Review (red thin), Signature (black thin), Teaching (blue thick), Redaction (black-out) and Highlighter.</p></details>
-<details><summary>How are my edits saved into the PDF?</summary><p>On Save, each page&#x27;s rendered image, your annotation overlay and any sticky notes are composited onto a single canvas and embedded as a JPEG, then rebuilt into the PDF. This means the output pages become images — the original selectable text is replaced by a flattened picture of the page. It handles multi-page PDFs with page navigation and zoom (1x–4x).</p></details>
+<details><summary>How are my edits saved into the PDF?</summary><p>On Save, the tool builds a new PDF. Pages you did not touch are copied from the original, so their text, links and quality stay exactly as they were. Each page you edited (an annotation or a sticky note) is flattened: its rendered image, your annotation overlay and any sticky notes are composited onto one canvas and saved as a single JPEG picture at the page&#x27;s displayed size. The original page is not kept underneath, so text covered by White-out or black-out is really gone from the file, and the text of a flattened page can no longer be selected. Rotated and cropped pages come out upright and in the right place. After saving, a message tells you how many pages were flattened. Multi-page PDFs have page navigation and zoom (1x-4x).</p></details>
 <details><summary>Can I pull the text out of a PDF?</summary><p>Yes. The &quot;Extract All Text&quot; button reads the text layer from every page using pdf.js and shows it in a panel labelled per page, which you can copy or download as a .txt file. This is separate from editing — it reads the existing text content rather than OCR, so it works on PDFs that already contain real text, not scanned images.</p></details>
-<details><summary>What happens with a password-protected or damaged PDF?</summary><p>If the file is password-protected, it tells you to remove the password first; if it&#x27;s corrupt or renamed from another format, it reports the file isn&#x27;t a readable PDF rather than silently failing. For saving, it ignores encryption flags where possible. You can also Export ZIP to get each annotated page as a PNG plus the edited PDF. Everything runs locally in your browser.</p></details>
+<details><summary>What happens with a password-protected or damaged PDF?</summary><p>If the file needs a password to open, it tells you to remove the password first (the Unlock PDF tool does that); if it&#x27;s corrupt or renamed from another format, it reports the file isn&#x27;t a readable PDF rather than silently failing. PDFs that open without a password but restrict printing or copying are fine: the original is opened with an empty password, and the saved file has no restrictions. If the original cannot be copied for any reason, every page is saved as an image instead, and the message after saving says so. Save and Export ZIP stay disabled until every page has loaded, so a large file cannot be saved half-ready. You can also Export ZIP to get each annotated page as a PNG plus the edited PDF. Everything runs locally in your browser.</p></details>
 <!-- tool-faq:end -->
 </div>
   </div>
@@ -141,10 +141,10 @@
 </div>
 <div class="tool-section" style="margin-top:1.5rem"><h2>About This Tool</h2><p>A full-featured PDF editor that runs entirely in your browser. Tools include: Text (4 fonts, custom size and color), Draw (freehand pen), Highlight (yellow marker), White-out (cover errors), Rectangle, Arrow, Sticky Notes, and Image Insert. Supports multi-page PDFs with page navigation, zoom in/out, and undo. All edits are saved into the final PDF when you download. Perfect for annotating documents, filling forms, marking up reports, adding signatures, and editing any PDF without expensive software like Adobe Acrobat.</p></div>
     <!-- tool-guide:start --><div class="tool-section" id="deep-notes" style="margin-top:1.5rem">
-<h2>Understanding the Flatten-on-Save Model and Its Consequences</h2>
+<h2>How Saving Works: Untouched Pages Are Kept, Edited Pages Are Flattened</h2>
 
 <h3>What "editing" means here, and the key trade-off</h3>
-<p>The single most important thing to understand is how your edits are written back. When you save, the tool composites three layers onto one canvas per page — the rendered page image, your annotation overlay, and any sticky notes — then embeds that as a JPEG and rebuilds the PDF. The practical result is that the saved pages become flattened images. The original selectable, searchable text is replaced by a picture of the page. This is why annotations never shift or reflow, but it also means you cannot later select text or run extraction on the saved file. Keep your original: saving is effectively one-way for the text layer.</p>
+<p>The single most important thing to understand is how your edits are written back. When you save, the tool builds a new PDF page by page. A page you did not touch is copied straight from the original, so its text, links and sharpness are unchanged. A page you edited — with a drawing, text, highlight, white-out, an inserted image or a sticky note — is flattened: the tool composites three layers onto one canvas, the rendered page image, your annotation overlay and any sticky notes, and saves that as a JPEG at the size the page is displayed. The practical result is that edited pages become pictures. Annotations never shift or reflow, but you cannot select or search the text of those pages afterwards, so keep your original. A message after saving tells you how many pages were flattened and how many kept their original text.</p>
 
 <h3>The annotation tools and the presets</h3>
 <p>You get Text (four fonts — Arial, Times New Roman, Courier, Georgia — with a size from 8 to 72 and a colour), freehand Draw, a yellow Highlight, White-out that fills white or black, Rectangle, Arrow, draggable Sticky Notes, and Image insert. The style presets set several controls at once for common jobs:</p>
@@ -153,13 +153,13 @@
 <li>Redaction switches white-out to black for covering sensitive content — but remember the caution below.</li>
 <li>Highlighter sets a yellow marker.</li>
 </ul>
-<p>An important security note on redaction: because white-out and black-out are drawn on top as a filled rectangle and the page is only flattened to an image on save, the covered text is genuinely gone in the exported file — but it is still underneath in the live editor until you save. Treat the downloaded, flattened PDF as the redacted artefact, not the on-screen state.</p>
+<p>An important security note on redaction: when you save, a page with white-out or black-out is flattened and the original page is not copied into the new file, so the text underneath is genuinely gone from the exported PDF — it was checked by extracting the text of a saved page and finding none. It is still underneath in the live editor until you save, and in your original file, which this tool never changes. Treat the downloaded PDF as the redacted artefact, never the on-screen state or the original.</p>
 
 <h3>Extracting text versus editing</h3>
-<p>"Extract All Text" is a separate feature from editing. It reads the existing text layer of every page via pdf.js and lists it labelled per page, ready to copy or download as a <code>.txt</code>. Two things follow: it works only on PDFs that already contain real text, not scanned images (there is no OCR here), and it reads the current document's text before your annotations are flattened. If extraction returns nothing, the PDF is almost certainly a scan — a picture of text rather than text.</p>
+<p>"Extract All Text" is a separate feature from editing. It reads the existing text layer of every page via pdf.js and lists it labelled per page, ready to copy or download as a <code>.txt</code>. Two things follow: it works only on PDFs that already contain real text, not scanned images (there is no OCR here), and it reads the current document's text before any annotations are flattened. If extraction returns nothing, the PDF is almost certainly a scan — a picture of text rather than text.</p>
 
 <h3>Navigation, verification and problem files</h3>
-<p>Multi-page PDFs are handled with Prev/Next navigation and zoom from 1× to 4×; zoom in before placing fine annotations, since the overlay is drawn at the current scale. A live counter tells you how many annotations (including sticky notes) are on the current page, which helps you confirm a mark actually registered. Undo steps back through the overlay history for the current page. If a file is password-protected the tool asks you to remove the password first, and a corrupt or mis-renamed file is reported as not a readable PDF rather than failing silently with a blank screen. Export ZIP gives you each annotated page as a PNG alongside the edited PDF, which is useful when you want the pages as images too. Everything runs locally in your browser.</p>
+<p>Multi-page PDFs are handled with Prev/Next navigation and zoom from 1× to 4×. Zoom in before placing fine annotations: zooming redraws every page, which clears the annotations, so the tool asks for confirmation if you have already marked something. Save and Export ZIP stay greyed out until every page has loaded, which matters for long scanned files. A live counter tells you how many annotations (including sticky notes) are on the current page, which helps you confirm a mark actually registered. Undo steps back through the overlay history for the current page. If a file needs a password to open, the tool asks you to remove it first with Unlock PDF; a PDF that only restricts printing or copying opens normally and the saved copy has no restrictions. A corrupt or mis-renamed file is reported as not a readable PDF rather than failing silently with a blank screen. Export ZIP gives you each annotated page as a PNG alongside the edited PDF. Everything runs locally in your browser.</p>
 </div><!-- tool-guide:end -->
   <div class="tool-section" style="margin-top:1.5rem"><h2>🔗 Related Tools</h2><div class="tools-grid" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.7rem;margin-top:.8rem"><a href="/tools/pdf-merger" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">PDF Merger</a><a href="/tools/pdf-splitter" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">PDF Splitter</a><a href="/tools/pdf-compressor" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">PDF Compressor</a><a href="/tools/pdf-to-image" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">PDF to Image</a><a href="/tools/pdf-add-text" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">Add Text to PDF</a><a href="/tools/image-to-pdf" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">Image to PDF</a><a href="/tools/sign-pdf" class="tool-card" style="padding:1rem .8rem;font-size:.9rem">Sign PDF</a></div></div>
   <div class="tool-section" style="margin-top:1.5rem"><h2>📚 Related Guides &amp; Articles</h2><ul style="margin-left:1.5rem;line-height:2.2"><li><a href="/blog/online-pdf-editor-vs-adobe-acrobat-comparison">Online PDF Editor vs Adobe Acrobat — Free Alternative Comparison 2026</a></li><li><a href="/blog/how-to-edit-pdf-without-adobe-free">How to Edit PDF Without Adobe for Free — PDF Mein Text Kaise Add Kare</a></li><li><a href="/blog/ultimate-guide-pdf-editing-online-free">Ultimate Guide to PDF Editing Online</a></li></ul></div>
@@ -182,7 +182,7 @@
     </div>
   </footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js" integrity="sha384-BcRbGROz3cx4LSKcOw2L5YxAxiJPWIEmXRMrYbXu87aSiU5uMQ4qB9v8FEjrBhhq" crossorigin="anonymous"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <script src="../js/common.js"></script>
   <script>
@@ -193,8 +193,17 @@ let currentPage=0,totalPages=0;
 
 setupDrop("drop","inp",function(f){file=f[0];loadPDF()});
 
-function zoomIn(){SCALE=Math.min(SCALE+0.5,4);rerender();}
-function zoomOut(){SCALE=Math.max(SCALE-0.5,1);rerender();}
+/* Zooming redraws every page from the PDF, which wipes the annotations. Ask before
+   throwing away work, instead of losing it silently. */
+function hasEdits(){
+  for(var i=0;i<overlays.length;i++)if(pageIsEdited(i))return true;
+  return false;
+}
+function confirmZoom(){
+  return !hasEdits()||confirm('Zooming redraws the pages and removes the annotations you have added so far. Save your PDF first if you want to keep them. Zoom anyway?');
+}
+function zoomIn(){if(!confirmZoom())return;SCALE=Math.min(SCALE+0.5,4);rerender();}
+function zoomOut(){if(!confirmZoom())return;SCALE=Math.max(SCALE-0.5,1);rerender();}
 function goPage(dir){var target=currentPage+dir;if(target>=0&&target<totalPages){currentPage=target;var viewer=document.getElementById("viewer");var wraps=viewer.querySelectorAll(".page-wrap");wraps.forEach(function(w,i){w.style.display=i===currentPage?"block":"none"});document.getElementById("pageInfo").textContent="Page "+(currentPage+1)+" / "+totalPages;updateAnnCount();}}
 function rerender(){if(pdfDoc)loadPDF();}
 function insertImage(){document.getElementById("imgInput").click();}
@@ -217,6 +226,7 @@ async function loadPDF(){
      rejection surfaced only in the console and the toolbar never appeared, so the
      page looked like nothing had happened at all. */
   var data, msg;
+  renderDone=false;setSaveEnabled(false);      // nothing may be saved while a (re)load is under way
   try{
     data=await file.arrayBuffer();
     pdfDoc=await pdfjsLib.getDocument({data:data}).promise;
@@ -232,6 +242,7 @@ async function loadPDF(){
     if(fi){fi.style.display="block";fi.innerHTML='<p class="info" style="color:var(--danger)">'+msg+'</p>'}
     return;
   }
+  var token=++loadToken;renderDone=false;setSaveEnabled(false);
   document.getElementById("toolbar").style.display="flex";
   document.getElementById("pageNav").style.display="block";
   totalPages=pdfDoc.numPages;
@@ -240,6 +251,8 @@ async function loadPDF(){
   viewer.innerHTML="";pages=[];overlays=[];
 
   for(var i=1;i<=pdfDoc.numPages;i++){
+    if(token!==loadToken)return;          // a newer file/zoom started: stop this one
+    document.getElementById("pageInfo").textContent="Loading page "+i+" / "+totalPages+"…";
     var page=await pdfDoc.getPage(i);
     var vp=page.getViewport({scale:SCALE});
     var wrap=document.createElement("div");
@@ -248,6 +261,7 @@ async function loadPDF(){
     var c=document.createElement("canvas");
     c.width=vp.width;c.height=vp.height;
     await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    if(token!==loadToken)return;
 
     // Text layer for selection
     var textLayer=document.createElement("div");
@@ -278,7 +292,16 @@ async function loadPDF(){
     overlays.push({canvas:oc,ctx:oc.getContext("2d"),history:hist,anns:0});
     setupOverlay(oc,overlays[overlays.length-1]);
   }
+  if(token!==loadToken)return;
+  renderDone=true;setSaveEnabled(true);
+  document.getElementById("pageInfo").textContent="Page "+(currentPage+1)+" / "+totalPages;
   updateAnnCount();
+}
+/* The toolbar appears after the first page, but every page must be rendered before
+   saving: a page that is not there yet has no canvas to put in the file. */
+var loadToken=0,renderDone=false;
+function setSaveEnabled(on){
+  ["saveBtn","zipBtn"].forEach(function(id){var b=document.getElementById(id);if(b){b.disabled=!on;b.title=on?"":"Wait until every page has loaded";}});
 }
 
 /* Live annotation count for the current page. Each committed shape, text,
@@ -468,34 +491,81 @@ function undoLast(){
 
 async function savePDF(){
   if(!pdfDoc){notify('Open a PDF first.', 'warn');return;}
+  if(!renderDone){notify('Still loading the pages — try again in a moment.', 'warn');return;}
   try{
     var out=await buildPdfBytes();
     download(new Blob([out],{type:"application/pdf"}),"edited.pdf");
+    notify(saveSummary(),'ok');
   }catch(err){
     notify('Could not save PDF: '+((err&&err.message)||'unknown error'), 'error');
   }
 }
 
-/* Build the edited PDF bytes (base canvas + overlay + sticky notes composed per
-   page) and return them, so both Save PDF and the ZIP export share one path. */
+/* A page counts as edited when something is actually drawn on it or it has a sticky
+   note. This looks at the overlay's pixels, not at the annotation counter: the counter
+   drifts (text, then a stroke, then Undo twice leaves it at 0 while the text is still
+   on screen), and a page wrongly judged "untouched" would be copied from the original
+   and silently lose what the user sees. */
+function overlayHasInk(ov){
+  try{
+    var c=ov.canvas,d=ov.ctx.getImageData(0,0,c.width,c.height).data;
+    for(var k=3;k<d.length;k+=4)if(d[k]!==0)return true;
+    return false;
+  }catch(e){return true;}              // cannot read the canvas: assume edited, never drop work
+}
+function pageIsEdited(i){
+  var ov=overlays[i];if(!ov)return false;
+  var wrap=document.getElementById("viewer").querySelectorAll(".page-wrap")[i];
+  if(wrap&&wrap.querySelector(".sticky-note"))return true;
+  return overlayHasInk(ov);
+}
+var lastBuild={flat:0,total:0,noOriginal:false};
+function saveSummary(){
+  var b=lastBuild;
+  if(b.noOriginal)return 'Saved. The original could not be copied, so every page was saved as an image.';
+  if(!b.flat)return 'Saved. You made no changes, so every page is the original, unchanged.';
+  return 'Saved. '+b.flat+' edited page'+(b.flat>1?'s were':' was')+' flattened to an image'+(b.flat<b.total?'; the other '+(b.total-b.flat)+' kept their original text.':'.');
+}
+
+/* Build the PDF in a NEW document.
+   - Pages with no edits are copied from the original, so text, links and quality stay.
+   - Edited pages are drawn as one flattened picture (page + annotations + notes). The
+     original page is NOT copied, so text hidden by White-out / black-out is really gone
+     (an earlier version drew the picture over the untouched original, which left the
+     covered text inside the file).
+   - The picture is created at the page's displayed size, so rotated and cropped pages
+     come out upright and in the right place.
+   - The original is opened with an empty password, which also opens PDFs that only
+     restrict printing/copying (a very common kind). Opening those with encryption
+     ignored used to produce a file no reader could open. */
 async function buildPdfBytes(){
-  var doc=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{ignoreEncryption:true});
-  var pgs=doc.getPages();
+  var n=pages.length,out=await PDFLib.PDFDocument.create(),src=null;
+  try{src=await PDFLib.PDFDocument.load(await file.arrayBuffer(),{password:'',updateMetadata:false});}
+  catch(e){src=null;}
   var wraps=document.getElementById("viewer").querySelectorAll(".page-wrap");
-  for(var i=0;i<pgs.length;i++){
+  lastBuild={flat:0,total:n,noOriginal:!src};
+  for(var i=0;i<n;i++){
+    var copied=null,edited=pageIsEdited(i);
+    if(src&&!edited){
+      try{copied=(await out.copyPages(src,[i]))[0];}catch(e){copied=null;}
+    }
+    if(copied){out.addPage(copied);continue;}
     var merged=composePage(i,wraps[i]);
     var blob=await new Promise(function(r){merged.toBlob(r,"image/jpeg",0.92);});
-    var img=await doc.embedJpg(await blob.arrayBuffer());
-    var pg=pgs[i];
-    var sz=pg.getSize();
-    pg.drawImage(img,{x:0,y:0,width:sz.width,height:sz.height});
+    if(!blob)throw new Error('page '+(i+1)+' could not be turned into an image');
+    var img=await out.embedJpg(await blob.arrayBuffer());
+    var w=pages[i].vp.width/SCALE,h=pages[i].vp.height/SCALE;   // displayed size in PDF points
+    var pg=out.addPage([w,h]);
+    pg.drawImage(img,{x:0,y:0,width:w,height:h});
+    if(edited)lastBuild.flat++;
   }
-  return await doc.save();
+  return await out.save();
 }
 
 /* Compose a page's base canvas, overlay canvas and sticky notes onto one
    temporary canvas. Reuses the already-rendered canvases, never re-renders. */
 function composePage(i,wrap){
+  if(!pages[i]||!overlays[i])throw new Error('page '+(i+1)+' is not loaded yet');
   var merged=document.createElement("canvas");
   merged.width=pages[i].canvas.width;merged.height=pages[i].canvas.height;
   var mctx=merged.getContext("2d");
@@ -553,6 +623,7 @@ window.applyPreset=applyPreset;
 /* Export each annotated page as a PNG plus the edited PDF, all inside a ZIP. */
 async function exportZip(){
   if(!pdfDoc){notify('Open a PDF first.', 'warn');return;}
+  if(!renderDone){notify('Still loading the pages — try again in a moment.', 'warn');return;}
   if(typeof JSZip==='undefined'){notify('ZIP library failed to load. Check your connection.', 'error');return;}
   try{
     notify('Building ZIP…', 'info');
