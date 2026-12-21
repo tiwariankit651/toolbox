@@ -137,17 +137,40 @@ def main():
     # what a deployed copy of a NEW file would look like, too — staged files
     staged = subprocess.run(['git', 'diff', '--cached', '--name-only', '--diff-filter=A'],
                             capture_output=True, text=True).stdout.splitlines()
+
+    # 2b. The site is deployed by Cloudflare Workers Builds (Workers + static
+    #    assets), which honours .assetsignore: files it matches are NOT uploaded,
+    #    so they 404 (checked with wrangler's local runtime). That only applies when
+    #    wrangler.jsonc is committed, because .assetsignore is read from the assets
+    #    directory of that config. The WAF rule above stays as a second layer.
+    assets_patterns = []
+    if 'wrangler.jsonc' in set(tracked) | set(staged) and os.path.exists('.assetsignore'):
+        for ln in open('.assetsignore', encoding='utf-8').read().splitlines():
+            ln = ln.strip()
+            if ln and not ln.startswith('#'):
+                assets_patterns.append(ln.lstrip('/'))
+    import fnmatch
+    def assetsignore_blocks(path):
+        p = path.lstrip('/')
+        for pat in assets_patterns:
+            if pat.endswith('/*'):
+                if p.startswith(pat[:-1]): return True
+            elif fnmatch.fnmatch(p, pat) or ('/' not in pat and fnmatch.fnmatch(os.path.basename(p), pat)):
+                return True
+            elif p == pat or p.startswith(pat + '/'):
+                return True
+        return False
     site_ext = re.compile(r'\.(html|css|js|png|jpg|jpeg|svg|ico|xml|webp|gif|json|webmanifest|woff2?|ttf)$')
     allowed = {'_redirects', '_headers', 'robots.txt', 'ads.txt', '.gitignore',
                '.well-known/security.txt'}
     for t in sorted(set(tracked) | set(staged)):
         if t in allowed or site_ext.search(t):
             continue
-        if waf_blocks('/' + t):
+        if waf_blocks('/' + t) or assetsignore_blocks(t):
             continue
         errors.append(f'{t}: would be PUBLIC on freetoolhubs.com - the Cloudflare '
-                      f'"Block internal files" rule does not cover it. Move it under '
-                      f'/scripts/, rename it to .md, or add it to the WAF rule AND to '
+                      f'"Block internal files" rule and .assetsignore do not cover it. Move it under '
+                      f'/scripts/, rename it to .md, add it to .assetsignore, or add it to the WAF rule AND to '
                       f'waf_blocks() in scripts/indexing_guard.py')
 
     # sitemaps
