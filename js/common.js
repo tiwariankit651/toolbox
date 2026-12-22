@@ -930,3 +930,121 @@ try {
   var _startObs = function () { if (document.body) _iconObs.observe(document.body, { childList: true, subtree: true }); };
   if (document.body) _startObs(); else document.addEventListener('DOMContentLoaded', _startObs);
 } catch (e) {}
+
+/* ---------------------------------------------------------------------------
+   FileHandoff: carry a file chosen on the homepage ("Have a file? Drop it here")
+   into the tool the visitor clicks.
+
+   A browser cannot pass a File from one page to the next, so the homepage keeps it
+   in this browser's IndexedDB for the moment between the click and the tool page
+   loading. The tool page takes it out (reading and deleting happen in one
+   transaction), puts it into the tool's own file input and fires "change", so the
+   tool behaves exactly as if the visitor had chosen the file there. Nothing leaves
+   the device. A file that was never picked up is deleted on the next page load once
+   it is older than five minutes.
+   --------------------------------------------------------------------------- */
+var FileHandoff = (function () {
+  var DB = 'fth-handoff', ST = 'files', KEY = 'pending', TTL = 5 * 60 * 1000;
+  var supported = (function () { try { return !!(window.indexedDB && window.DataTransfer && window.File); } catch (e) { return false; } })();
+  var EXT = { pdf: 'application/pdf', json: 'application/json', txt: 'text/plain', csv: 'text/csv', svg: 'image/svg+xml', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+    png: 'image/png', webp: 'image/webp', gif: 'image/gif', bmp: 'image/bmp', avif: 'image/avif', heic: 'image/heic', heif: 'image/heif', mp3: 'audio/mpeg', wav: 'audio/wav',
+    m4a: 'audio/mp4', ogg: 'audio/ogg', aac: 'audio/aac', flac: 'audio/flac', mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', mkv: 'video/x-matroska', avi: 'video/x-msvideo',
+    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
+
+  function open() {
+    return new Promise(function (res, rej) {
+      if (!supported) return rej(new Error('unsupported'));
+      var r;
+      try { r = indexedDB.open(DB, 1); } catch (e) { return rej(e); }
+      r.onupgradeneeded = function () { r.result.createObjectStore(ST); };
+      r.onsuccess = function () { res(r.result); };
+      r.onerror = function () { rej(r.error || new Error('idb')); };
+      r.onblocked = function () { rej(new Error('idb blocked')); };
+    });
+  }
+  /* run fn(store) in one transaction; resolves with whatever fn returned once it committed */
+  function tx(mode, fn) {
+    return open().then(function (db) {
+      return new Promise(function (res, rej) {
+        var t = db.transaction(ST, mode), out = { v: undefined };
+        try { fn(t.objectStore(ST), out); } catch (e) { db.close(); return rej(e); }
+        t.oncomplete = function () { db.close(); res(out.v); };
+        t.onerror = t.onabort = function () { db.close(); rej(t.error || new Error('idb tx')); };
+      });
+    });
+  }
+  /* opts.fill: CSS selector of a textarea to fill when the tool has no file input */
+  function put(file, opts) {
+    return tx('readwrite', function (st) { st.put({ file: file, name: file.name, ts: Date.now(), fill: (opts && opts.fill) || '' }, KEY); });
+  }
+  function take() {
+    return tx('readwrite', function (st, out) {
+      var g = st.get(KEY);
+      g.onsuccess = function () { out.v = g.result || null; if (g.result) st.delete(KEY); };
+    }).then(function (v) { return v && Date.now() - v.ts <= TTL ? v : null; });
+  }
+  function clear() { return tx('readwrite', function (st) { st.delete(KEY); }).catch(function () {}); }
+  /* drop a leftover that nobody picked up */
+  function purgeExpired() {
+    return tx('readwrite', function (st) {
+      var g = st.get(KEY);
+      g.onsuccess = function () { if (g.result && Date.now() - g.result.ts > TTL) st.delete(KEY); };
+    }).catch(function () {});
+  }
+
+  /* Does this <input accept="..."> take the file? Same idea as the browser's own picker. */
+  function accepts(input, file) {
+    var list = (input.getAttribute('accept') || '').toLowerCase().split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!list.length) return true;
+    var name = (file.name || '').toLowerCase(), ext = (name.match(/\.([a-z0-9]+)$/) || [])[1] || '';
+    var type = (file.type || EXT[ext] || '').toLowerCase();
+    return list.some(function (t) {
+      if (t.charAt(0) === '.') return name.slice(-t.length) === t;
+      if (t.slice(-2) === '/*') return type.indexOf(t.slice(0, -1)) === 0;
+      return type === t;
+    });
+  }
+  function pick(file) {
+    var ins = Array.prototype.slice.call(document.querySelectorAll('input[type=file]'));
+    for (var i = 0; i < ins.length; i++) if (!ins[i].disabled && accepts(ins[i], file)) return ins[i];
+    return null;
+  }
+  function give(input, file) {
+    var dt = new DataTransfer();
+    dt.items.add(file);
+    input.files = dt.files;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function receive() {
+    return take().then(function (rec) {
+      if (!rec || !rec.file) return false;
+      var f = rec.file, input = pick(f);
+      if (input) {
+        give(input, f);
+        if (typeof notify === 'function') notify('Opened ' + f.name + ' from the home page.', 'ok');
+        return true;
+      }
+      if (rec.fill) {
+        var ta = document.querySelector(rec.fill);
+        if (ta && f.size <= 2 * 1024 * 1024) {
+          return f.text().then(function (t) {
+            ta.value = t; ta.dispatchEvent(new Event('input', { bubbles: true }));
+            if (typeof notify === 'function') notify('Opened ' + f.name + ' from the home page.', 'ok');
+            return true;
+          });
+        }
+      }
+      if (typeof notify === 'function') notify('This tool cannot open ' + f.name + '. Choose a file of the right type here.', 'warn');
+      return false;
+    }).catch(function () { return false; });
+  }
+  /* tool pages pick up a pending file once everything on the page has started */
+  try {
+    if (supported) {
+      var onTool = location.pathname.indexOf('/tools/') === 0;
+      var go = function () { setTimeout(function () { (onTool ? receive : purgeExpired)(); }, 250); };
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+    }
+  } catch (e) {}
+  return { supported: supported, put: put, take: take, clear: clear, receive: receive, accepts: accepts, pick: pick, purgeExpired: purgeExpired };
+})();
