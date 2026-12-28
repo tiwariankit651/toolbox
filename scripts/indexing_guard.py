@@ -90,6 +90,17 @@ def main():
             errors.append(f'{p}: noindex page - Google reports it as excluded. '
                           'Delete it and add a 301 in _redirects instead')
             continue
+        # URL templates and search URLs that Google crawls literally. The old site-search
+        # structured data had /?q={search_term_string}; Search Console kept reporting that
+        # literal URL (and www / .html variants) as "Alternate page with proper canonical
+        # tag". The text is enough: a template in a script or a comment is found too.
+        if re.search(r'\{search_term_string\}|SearchAction', c):
+            errors.append(f'{p}: contains a site-search URL template (SearchAction / '
+                          '{search_term_string}); Google would crawl it literally. Remove it')
+        for href in re.findall(r'href="([^"#]*[?&]q=[^"#]*)"', c):
+            if href.startswith(('/', 'https://freetoolhubs.com')):
+                errors.append(f'{p}: internal link to a search URL {href} - a duplicate of the '
+                              'home page that Search Console reports as an alternate page')
         if 'noindex' in c:
             continue
         for href in re.findall(r'href="([^"#?]+)"', c):
