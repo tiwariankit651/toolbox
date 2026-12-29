@@ -1,0 +1,18 @@
+<h2>Worked example: formatting and finding an error</h2>
+<p><strong>Who this is for:</strong> developers and testers who get one long line of JSON from an API or a config file and need to read it or find out why it will not parse. We ran both inputs through the tool.</p>
+<p><strong>1. Format a valid one-line JSON</strong> (input):</p>
+<pre style="overflow:auto;padding:.7rem .9rem;border:1px solid var(--border);background:var(--card);border-radius:8px;font-size:.85rem">{"name":"Asha Verma","skills":["python","aws"],"experience":{"years":4,"role":"DevOps"}}</pre>
+<p>Pressing Format / Beautify answers "Valid JSON — formatted!" and rewrites it with two-space indentation:</p>
+<pre style="overflow:auto;padding:.7rem .9rem;border:1px solid var(--border);background:var(--card);border-radius:8px;font-size:.85rem">{
+  "name": "Asha Verma",
+  "skills": [
+    "python",
+    "aws"
+  ],
+  "experience": {
+    "years": 4,
+    "role": "DevOps"
+  }
+}</pre>
+<p><strong>2. Find the error</strong> in <code>{"name":"Asha Verma","skills":["python" "aws"],"years":4}</code> (a comma is missing between the two skills). Validate reports, in Chrome: "Invalid JSON: Expected ',' or ']' after array element in JSON at position 40 (line 1 column 41)".</p>
+<p><strong>What to notice:</strong> the position counts from 0, and position 40 is the opening quote of <code>"aws"</code>, where the parser stopped because no comma came after <code>"python"</code>. Look just before that spot for the missing comma. The wording comes from the browser, so Firefox and Safari word it differently.</p>
