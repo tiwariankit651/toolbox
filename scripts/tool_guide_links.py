@@ -25,53 +25,53 @@ CLUSTER_OF = {s: k for k, v in ra.CLUSTERS.items() for s in v}
 # (a stopwatch page linking to a PDF list helps nobody).
 MANUAL = {
     'aspect-ratio': ['resize-photo-for-government-forms', 'how-to-increase-image-size-without-losing-quality', 'instagram-caption-formatting-tips'],
-    'blur-face': ['screenshot-mein-sensitive-info-kaise-hide-kare', 'remove-exif-metadata-from-photos', 'complete-guide-online-privacy-tools-2026'],
-    'cgpa-calculator': ['percentage-calculation-tricks-shortcut', 'how-to-make-resume-for-freshers-free', 'best-study-techniques-for-competitive-exams-india'],
+    'blur-face': ['remove-exif-metadata-from-photos'],
+    'cgpa-calculator': [],
     'crop-image': ['resize-photo-for-government-forms', 'passport-size-photo-kaise-banaye-mobile-se', 'compress-photo-under-20kb-50kb-100kb'],
-    'css-js-minifier': ['html-live-editor-free-online', 'css-gradient-design-tips-for-beginners', 'best-free-tools-for-developers-2026'],
-    'excel-to-pdf': ['excel-to-csv-conversion-guide', 'best-free-pdf-tools-online-2026', 'how-to-merge-pdf-files-online'],
-    'graph-plotter': ['formula-sheet-math-physics-chemistry', 'unit-converter-guide-all-conversions', 'best-study-techniques-for-competitive-exams-india'],
-    'hash-generator': ['strong-password-kaise-banaye-tips', 'complete-guide-online-privacy-tools-2026', 'best-free-tools-for-developers-2026'],
-    'jwt-decoder': ['json-format-kaise-kare-developers-guide', 'best-free-tools-for-developers-2026', 'complete-guide-online-privacy-tools-2026'],
-    'ocr': ['how-to-make-pdf-from-phone-photos', 'how-to-summarize-articles-quickly', 'best-note-taking-methods-for-students'],
-    'pdf-grayscale': ['how-to-compress-pdf-for-government-portals', 'best-free-pdf-tools-online-2026', 'how-to-make-pdf-from-phone-photos'],
-    'pdf-organize': ['how-to-split-pdf-extract-pages-free', 'how-to-merge-pdf-files-online', 'best-free-pdf-tools-online-2026'],
-    'pdf-page-numbers': ['how-to-merge-pdf-files-online', 'how-to-edit-pdf-without-adobe-free', 'best-free-pdf-tools-online-2026'],
-    'pdf-to-text': ['how-to-summarize-articles-quickly', 'how-to-edit-pdf-without-adobe-free', 'best-free-pdf-tools-online-2026'],
-    'periodic-table': ['formula-sheet-math-physics-chemistry', 'flashcard-spaced-repetition-exam-prep', 'best-study-techniques-for-competitive-exams-india'],
+    'css-js-minifier': ['best-free-tools-for-developers-2026'],
+    'excel-to-pdf': ['excel-to-csv-conversion-guide', 'how-to-merge-pdf-files-online'],
+    'graph-plotter': ['formula-sheet-math-physics-chemistry'],
+    'hash-generator': ['strong-password-kaise-banaye-tips', 'best-free-tools-for-developers-2026'],
+    'jwt-decoder': ['best-free-tools-for-developers-2026'],
+    'ocr': ['how-to-make-pdf-from-phone-photos', 'best-note-taking-methods-for-students'],
+    'pdf-grayscale': ['how-to-compress-pdf-for-government-portals', 'how-to-make-pdf-from-phone-photos'],
+    'pdf-organize': ['how-to-split-pdf-extract-pages-free', 'how-to-merge-pdf-files-online'],
+    'pdf-page-numbers': ['how-to-merge-pdf-files-online', 'how-to-edit-pdf-without-adobe-free'],
+    'pdf-to-text': ['how-to-edit-pdf-without-adobe-free'],
+    'periodic-table': ['formula-sheet-math-physics-chemistry', 'flashcard-spaced-repetition-exam-prep'],
     'quote-generator': ['instagram-caption-formatting-tips', 'fancy-fonts-for-instagram-bio', 'best-free-meme-generators-online'],
     'rotate-image': ['remove-exif-metadata-from-photos', 'resize-photo-for-government-forms', 'complete-guide-image-editing-tools-free'],
-    'stopwatch': ['how-to-use-countdown-timer-for-productivity', 'presentation-timer-viva-tips', 'best-pomodoro-technique-for-upsc'],
+    'stopwatch': ['best-pomodoro-technique-for-upsc'],
     'svg-to-png': ['favicon-and-icons-placeholder'],
-    'text-compare': ['how-to-compare-text-files-online', 'check-plagiarism-free-online', 'make-ai-text-sound-human'],
-    'thumbnail-preview': ['youtube-timestamp-links-guide', 'instagram-caption-formatting-tips', 'best-free-alternatives-canva-photoshop'],
-    'translator': ['check-grammar-online-free', 'paraphrasing-tool-for-students-free', 'build-vocabulary-for-competitive-exams'],
-    'unix-timestamp': ['timezone-meeting-planning-guide', 'json-format-kaise-kare-developers-guide', 'best-free-tools-for-developers-2026'],
-    'upsc-bundle': ['best-pomodoro-technique-for-upsc', 'essay-outline-generator-upsc', 'syllabus-tracker-government-exams'],
-    'uuid-generator': ['json-format-kaise-kare-developers-guide', 'binary-hex-decimal-conversion-explained', 'best-free-tools-for-developers-2026'],
-    'word-to-pdf': ['how-to-make-resume-for-freshers-free', 'how-to-compress-pdf-for-government-portals', 'how-to-merge-pdf-files-online'],
-    'xml-yaml-formatter': ['json-format-kaise-kare-developers-guide', 'json-to-csv-conversion-guide', 'best-free-tools-for-developers-2026'],
-    'yt-thumbnail-downloader': ['youtube-timestamp-links-guide', 'download-instagram-reels-guide', 'convert-video-to-gif-online-free'],
+    'text-compare': ['make-ai-text-sound-human'],
+    'thumbnail-preview': ['instagram-caption-formatting-tips'],
+    'translator': ['check-grammar-online-free'],
+    'unix-timestamp': ['timezone-meeting-planning-guide', 'best-free-tools-for-developers-2026'],
+    'upsc-bundle': ['best-pomodoro-technique-for-upsc', 'essay-outline-generator-upsc'],
+    'uuid-generator': ['binary-hex-decimal-conversion-explained', 'best-free-tools-for-developers-2026'],
+    'word-to-pdf': ['how-to-compress-pdf-for-government-portals', 'how-to-merge-pdf-files-online'],
+    'xml-yaml-formatter': ['json-to-csv-conversion-guide', 'best-free-tools-for-developers-2026'],
+    'yt-thumbnail-downloader': ['convert-video-to-gif-online-free'],
     'crontab': ['timezone-meeting-planning-guide', 'best-free-tools-for-developers-2026', 'regex-tester-guide'],
-    'favicon-generator': ['color-palette-generator-for-web-design', 'html-live-editor-free-online', 'best-free-tools-for-developers-2026'],
-    'sql-formatter': ['json-format-kaise-kare-developers-guide', 'excel-to-csv-conversion-guide', 'best-free-tools-for-developers-2026'],
+    'favicon-generator': ['best-free-tools-for-developers-2026'],
+    'sql-formatter': ['excel-to-csv-conversion-guide', 'best-free-tools-for-developers-2026'],
     'coin-flip': ['random-name-picker-team-generator'],
-    'base64': ['json-format-kaise-kare-developers-guide', 'html-live-editor-free-online', 'best-free-tools-for-developers-2026'],
-    'collage-maker': ['best-free-alternatives-canva-photoshop', 'instagram-caption-formatting-tips', 'complete-guide-image-editing-tools-free'],
-    'barcode-generator': ['how-to-create-qr-code-for-business-free', 'how-to-create-professional-invoice-gst-free', 'invoice-numbering-system-freelancers-india'],
-    'speech-to-text': ['text-to-speech-kaise-use-kare-free', 'how-to-summarize-articles-quickly', 'best-note-taking-methods-for-students'],
-    'text-tools': ['how-to-compare-text-files-online', 'instagram-caption-formatting-tips', 'lorem-ipsum-kya-hai-dummy-text-guide'],
-    'word-counter': ['essay-outline-generator-upsc', 'how-to-summarize-articles-quickly', 'check-grammar-online-free'],
-    'ip-lookup': ['check-ip-address-online-free', 'complete-guide-online-privacy-tools-2026', 'strong-password-kaise-banaye-tips'],
+    'base64': ['best-free-tools-for-developers-2026'],
+    'collage-maker': ['instagram-caption-formatting-tips', 'complete-guide-image-editing-tools-free'],
+    'barcode-generator': ['how-to-create-qr-code-for-business-free', 'how-to-create-professional-invoice-gst-free'],
+    'speech-to-text': ['text-to-speech-kaise-use-kare-free', 'best-note-taking-methods-for-students'],
+    'text-tools': ['instagram-caption-formatting-tips'],
+    'word-counter': ['essay-outline-generator-upsc', 'check-grammar-online-free'],
+    'ip-lookup': ['strong-password-kaise-banaye-tips'],
 }
-MANUAL['password-generator'] = ['strong-password-kaise-banaye-tips', 'complete-guide-online-privacy-tools-2026', 'html-live-editor-free-online']
+MANUAL['password-generator'] = ['strong-password-kaise-banaye-tips']
 MANUAL['passport-photo-sheet'] = ['passport-size-photo-kaise-banaye-mobile-se', 'government-job-photo-requirements-all-exams', 'photo-background-white-kaise-kare-free']
-MANUAL['id-card-print'] = ['how-to-fill-ssc-form-online-step-by-step', 'complete-guide-online-privacy-tools-2026', 'how-to-make-pdf-from-phone-photos']
-MANUAL['kruti-dev-to-unicode'] = ['typing-test-hindi-english-ssc', 'how-to-prepare-for-typing-test-30-days', 'how-to-type-faster-for-government-exams']
+MANUAL['id-card-print'] = ['how-to-fill-ssc-form-online-step-by-step', 'how-to-make-pdf-from-phone-photos']
+MANUAL['kruti-dev-to-unicode'] = ['typing-test-hindi-english-ssc']
 MANUAL['sign-pdf'] = ['create-digital-signature-for-documents', 'digital-signature-vs-electronic-signature-india', 'online-signature-kaise-banaye-free']
-MANUAL['protect-pdf'] = ['strong-password-kaise-banaye-tips', 'complete-guide-online-privacy-tools-2026', 'best-free-pdf-tools-online-2026']
-MANUAL['unlock-pdf'] = ['best-free-pdf-tools-online-2026', 'how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-government-portals']
-MANUAL['svg-to-png'] = ['color-palette-generator-for-web-design', 'complete-guide-image-editing-tools-free', 'css-gradient-design-tips-for-beginners']
+MANUAL['protect-pdf'] = ['strong-password-kaise-banaye-tips']
+MANUAL['unlock-pdf'] = ['how-to-merge-pdf-files-online', 'how-to-compress-pdf-for-government-portals']
+MANUAL['svg-to-png'] = ['complete-guide-image-editing-tools-free']
 
 BLOCK = re.compile(r'<div class="tool-section" style="margin-top:1\.5rem"><h2>📚 Related Guides (?:&amp;|&) Articles</h2>.*?</ul></div>', re.S)
 
